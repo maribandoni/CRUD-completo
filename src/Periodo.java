@@ -1,4 +1,4 @@
-public enum Periodo {
+public enum     Periodo {
     MATUTINO,
     VESPERTINO,
     NOTURNO,
