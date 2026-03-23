@@ -9,9 +9,9 @@ public class Main {
     private static ArrayList<Aluno> listaAlunos = new ArrayList<>();
     private static ArrayList<Turma> listaTurmas = new ArrayList<>();
 
-        public static void main(String[] args) {
-            menuPrincipal();
-        }
+    public static void main(String[] args) {
+        menuPrincipal();
+    }
 
     public static void menuPrincipal() {
         System.out.println("\n==== Secretaria ====");
@@ -106,7 +106,7 @@ public class Main {
     }
 
     private static void excluirTurma() {
-        if(isVazio(listaTurmas)) {
+        if (isVazio(listaTurmas)) {
             System.out.println("Não há turmas cadastradas");
             return;
         }
@@ -115,7 +115,7 @@ public class Main {
 
         int idExcluir = validaIdTurma();
 
-        if (confirmaExclusao()){
+        if (confirmaExclusao()) {
 //            listaTurmas.remove(idExcluir);
             listaTurmas.get(idExcluir).setAtivo(false);
             System.out.println("Turma excluída com sucesso!");
@@ -125,21 +125,22 @@ public class Main {
     private static boolean isVazio(ArrayList<Turma> listaTurmas) {
         if (listaTurmas.isEmpty()) return true;
 
-        for (Turma turma : listaTurmas){
+        for (Turma turma : listaTurmas) {
             if (turma.isAtivo()) return false;
         }
 
         return true;
     }
-   private static boolean isVazioAluno(ArrayList<Aluno> listaAlunos){
-            if (listaAlunos.isEmpty()) return true;
 
-    for (Aluno aluno : listaAlunos){
-        if (aluno.isAtivo()) return false;
+    private static boolean isVazioAluno(ArrayList<Aluno> listaAlunos) {
+        if (listaAlunos.isEmpty()) return true;
+
+        for (Aluno aluno : listaAlunos) {
+            if (aluno.isAtivo()) return false;
+        }
+
+        return true;
     }
-
-    return true;
-}
 
 
     private static boolean confirmaExclusao() {
@@ -162,26 +163,26 @@ public class Main {
 
         int opcaoNumero = -1;
 
-        try{
+        try {
             opcaoNumero = Integer.parseInt(opcao);
         } catch (NumberFormatException e) {
             return -1;
         }
 
-        int indiceLista = opcaoNumero-1;
+        int indiceLista = opcaoNumero - 1;
         return indiceLista >= 0 && listaTurmas.size() > indiceLista ? indiceLista : -1;
     }
 
     private static void listarTurmasIndiceSigla() {
         System.out.println("\nLista das Turmas:");
-        for (int i=0;i<listaTurmas.size();i++){
+        for (int i = 0; i < listaTurmas.size(); i++) {
             if (listaTurmas.get(i).isAtivo())
-                System.out.printf("\n%d - %s",i+1, listaTurmas.get(i).getSigla());
+                System.out.printf("\n%d - %s", i + 1, listaTurmas.get(i).getSigla());
         }
     }
 
     private static void atualizarTurma() {
-        if(isVazio(listaTurmas)) {
+        if (isVazio(listaTurmas)) {
             System.out.println("Não há turmas cadastradas");
             return;
         }
@@ -210,13 +211,13 @@ public class Main {
 //        atualizarSigla(idAtualizar);
     }
 
-    private static void atualizarParcial(String atributo, int idAtualizar){
+    private static void atualizarParcial(String atributo, int idAtualizar) {
         boolean rodarNovamente = true;
         while (rodarNovamente) {
-            String opcao = Leitura.dados("\nDeseja modificar "+ atributo +" ? (S/N): ").toUpperCase();
+            String opcao = Leitura.dados("\nDeseja modificar " + atributo + " ? (S/N): ").toUpperCase();
             switch (opcao) {
                 case "S":
-                    switch (atributo){
+                    switch (atributo) {
                         case "período":
                             Periodo periodo = validarPeriodo();
                             listaTurmas.get(idAtualizar).setPeriodo(periodo);
@@ -244,7 +245,7 @@ public class Main {
 
     private static String validarSigla() {
         String sigla = Leitura.dados("Digite a sigla: ");
-        while(!validarSigla(sigla)){
+        while (!validarSigla(sigla)) {
             System.out.println("Sigla inválida! Precisa conter texto e não pode ser repetida");
             sigla = Leitura.dados("Digite a sigla: ");
         }
@@ -253,7 +254,7 @@ public class Main {
 
     private static String validarCurso() {
         String curso = Leitura.dados("Digite o curso: ");
-        while(!isCharacter(curso)) {
+        while (!isCharacter(curso)) {
             System.out.println("Nome de curso inválido! Não use números ou caracteres especiais, por favor");
             curso = Leitura.dados("Digite o curso: ");
         }
@@ -301,10 +302,10 @@ public class Main {
         String opcao = Leitura.dados("\nDigite o número da turma desejada: ");
         int opcaoValida = -1;
         int opcaoUsuario = -1;
-        while (opcaoValida==-1){
+        while (opcaoValida == -1) {
             opcaoUsuario = validarItemLista(opcao);
 
-            if (opcaoUsuario==-1) {
+            if (opcaoUsuario == -1) {
                 System.out.println("Opção inválida! Digite novamente: ");
                 opcao = Leitura.dados("Digite o número da turma desejada: ");
             } else {
@@ -326,8 +327,8 @@ public class Main {
     private static boolean validarSigla(String sigla) {
         if (sigla.isBlank()) return false;
 
-        for (Turma turma : listaTurmas){
-            if (turma.getSigla().equals(sigla)){
+        for (Turma turma : listaTurmas) {
+            if (turma.getSigla().equals(sigla)) {
                 return false;
             }
         }
@@ -346,7 +347,7 @@ public class Main {
                 2 - Vespertino
                 3 - Noturno
                 4 - Integral""");
-        switch (opcaoPeriodo){
+        switch (opcaoPeriodo) {
             case "1":
                 return Periodo.MATUTINO;
             case "2":
@@ -362,76 +363,172 @@ public class Main {
     }
 
     private static void listarTurmas() {
-        if(isVazio(listaTurmas)) {
+        if (isVazio(listaTurmas)) {
             System.out.println("Não há turmas cadastradas");
             return;
         }
-        for(Turma t : listaTurmas){
+        for (Turma t : listaTurmas) {
             if (t.isAtivo())
                 System.out.println(t);
         }
     }
-    private static String validarNome(){
+
+    private static String validarNome() {
         String nomeAluno = Leitura.dados("Digite o nome do aluno:");
-        while(!isCharacter(nomeAluno)) {
+        while (!isCharacter(nomeAluno)) {
             System.out.println("Nome inválido! Não use números ou caracteres especiais, por favor");
             nomeAluno = Leitura.dados("Digite o nome do aluno: ");
         }
         return nomeAluno;
     }
-      private static LocalDate validarDN() {
+
+    private static LocalDate validarDN() {
 
         LocalDate nascimento = lerDataValida();
 
-              if(!idadeValida(nascimento)){
-                  return null;
-              }
+        if (!idadeValida(nascimento)) {
+            return null;
+        }
 
-              return nascimento;
+        return nascimento;
 
     }
 
-private static boolean idadeValida(LocalDate nascimento) {
-    int idade = Period.between(nascimento, LocalDate.now()).getYears();
+    private static boolean idadeValida(LocalDate nascimento) {
+        int idade = Period.between(nascimento, LocalDate.now()).getYears();
 
-    if (idade < 14){
-        System.out.println("Cadastro proibido: aluno precisa ter pelo menos 14 anos.");
-        return false;
+        if (idade < 14) {
+            System.out.println("Cadastro proibido: aluno precisa ter pelo menos 14 anos.");
+            return false;
+        }
+
+        if (idade > 130) {
+            System.out.println("Idade inválida.");
+            return false;
+        }
+
+        return true;
     }
 
-    if (idade > 130){
-        System.out.println("Idade inválida.");
-        return false;
-    }
+    private static LocalDate lerDataValida() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    return true;
-}
+        while (true) {
 
-private static LocalDate lerDataValida() {
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            String entrada = Leitura.dados("Digite a data de nascimento (dd/MM/yyyy): ");
 
-    while (true) {
-
-        String entrada = Leitura.dados("Digite a data de nascimento (dd/MM/yyyy): ");
-
-        try {
-            return LocalDate.parse(entrada, formatter);
-        } catch (DateTimeParseException e) {
-            System.out.println("Data inválida! Digite novamente.");
+            try {
+                return LocalDate.parse(entrada, formatter);
+            } catch (DateTimeParseException e) {
+                System.out.println("Data inválida! Digite novamente.");
+            }
         }
     }
-}
 
 
+    private static void excluirAluno() {
+        if (isVazioAluno(listaAlunos)) {
+            System.out.println("Não há alunos cadastrados");
+            return;
+        }
 
+        listarAlunosIndice();
 
-private static void excluirAluno() {
+        int idExcluir = validaIdAluno();
 
+        if (confirmaExclusao()) {
+//
+            listaAlunos.get(idExcluir).setAtivo(false);
+            System.out.println("Aluno excluído com sucesso!");
+        }
     }
+
 
     private static void atualizarAluno() {
+        if (isVazioAluno(listaAlunos)) {
+            System.out.println("Não há alunos cadastrados");
+            return;
+        }
 
+        listarAlunosIndice();
+
+        int idAtualizar = validaIdAluno();
+
+        Aluno aluno = listaAlunos.get(idAtualizar);
+
+        // Nome
+        System.out.printf("\nO nome atual é: %s", aluno.getNome());
+        if (confirmarAtualizacao()) {
+            aluno.setNome(validarNome());
+            System.out.println("Nome atualizado com sucesso!");
+        }
+
+        // Data de nascimento
+        System.out.printf("\nA data de nascimento atual é: %s", aluno.getDataNascimento());
+        if (confirmarAtualizacao()) {
+            LocalDate novaData = validarDN();
+            if (novaData != null) {
+                aluno.setDataNascimento(novaData);
+                System.out.println("Data atualizada com sucesso!");
+            }
+        }
+
+        // Turma
+        String turmaAtual = (aluno.getTurma() != null)
+                ? aluno.getTurma().getSigla()
+                : "Sem turma";
+
+        System.out.printf("\nA turma atual é: %s", turmaAtual);
+
+        if (confirmarAtualizacao()) {
+            aluno.setTurma(validarTurma());
+            System.out.println("Turma atualizada com sucesso!");
+        }
     }
+    private static boolean confirmarAtualizacao(){
+        while (true){
+            String opcao = Leitura.dados("\nDeseja modificar " + "campo" + "? (S/N): ").toUpperCase();
+            switch (opcao){
+                case "S":
+                    return true;
+                case "N":
+                    return false;
+                default:
+                    System.out.println("Opção inválida! escolha S ou N");
+
+            }
+        }
+    }
+    private static int validaIdAluno() {
+        String opcao = Leitura.dados("\nDigite o número do aluno desejado: ");
+        int opcaoValida = -1;
+
+        while (opcaoValida == -1) {
+            try {
+                int numero = Integer.parseInt(opcao);
+                int indice = numero - 1;
+
+                if (indice >= 0 && indice < listaAlunos.size()) {
+                    if (listaAlunos.get(indice).isAtivo()) {
+                        opcaoValida = indice;
+                    } else {
+                        System.out.println("Aluno inativo!");
+                    }
+                } else {
+                    System.out.println("Número fora da lista!");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Digite um número válido!");
+            }
+
+            if (opcaoValida == -1) {
+                opcao = Leitura.dados("Digite novamente: ");
+            }
+        }
+
+        return opcaoValida;
+    }
+
     private static Turma validarTurma() {
 
         if (isVazio(listaTurmas)) {
@@ -457,29 +554,41 @@ private static void excluirAluno() {
     private static void cadastrarAluno() {
 
 
-            String nome = validarNome();
+        String nome = validarNome();
 
-            LocalDate dataNascimento = validarDN();
+        LocalDate dataNascimento = validarDN();
 
-            if (dataNascimento == null){
-                menuAlunos();
-                return;
-            }
-
-            Turma turma = validarTurma();
-
-            Aluno aluno = new Aluno(nome, dataNascimento, turma);
-
-            listaAlunos.add(aluno);
-
-            System.out.println("Aluno cadastrado com sucesso!");
+        if (dataNascimento == null) {
+            menuAlunos();
+            return;
         }
 
+        Turma turma = validarTurma();
 
-    private static void listarAlunos() {
+        Aluno aluno = new Aluno(nome, dataNascimento, turma);
 
+        listaAlunos.add(aluno);
+
+        System.out.println("Aluno cadastrado com sucesso!");
     }
 
 
+    private static void listarAlunos() {
+        if (isVazioAluno(listaAlunos)) {
+            System.out.println("Não há alunos cadastrados");
+            return;
+        }
+        for (Aluno a : listaAlunos) {
+            if (a.isAtivo())
+                System.out.println(a);
+        }
+    }
+    private static void listarAlunosIndice() {
+        System.out.println("\nLista dos alunos:");
+        for (int i = 0; i < listaAlunos.size(); i++) {
+            if (listaAlunos.get(i).isAtivo())
+                System.out.printf("\n%d - %s", i + 1, listaAlunos.get(i));
+        }
+    }
 
 }
